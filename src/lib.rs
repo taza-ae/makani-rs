@@ -4,7 +4,10 @@
 //! to order `n^3` on WGS 84 (error < 1 mm inside zone 40R), including Dubai
 //! mainland and Hatta enclave polygon disambiguation (~100 km square overlap).
 //!
-//! Source: [Taza Open Data](https://taza.ae/open-data/) · [Dubai Property Map](https://taza.ae/)
+//! The JavaScript and Python library with the shared test vectors is
+//! <https://github.com/taza-ae/makani>.
+//!
+//! Source: Taza (<https://taza.ae>), makani-rs. MIT licence.
 
 use std::error::Error;
 use std::fmt;
@@ -234,10 +237,17 @@ pub fn western_digits(input: &str) -> String {
         .collect()
 }
 
+/// `s` without `prefix` when `s` starts with it, ignoring ASCII case. Never cuts inside a character.
+fn strip_ascii_prefix<'a>(s: &'a str, prefix: &str) -> Option<&'a str> {
+    match s.get(..prefix.len()) {
+        Some(head) if head.eq_ignore_ascii_case(prefix) => Some(&s[prefix.len()..]),
+        _ => None,
+    }
+}
+
 fn strip_makani_prefix(s: &str) -> &str {
-    let lower = s.to_lowercase();
-    let rest = if lower.starts_with("makani") {
-        &s["makani".len()..]
+    let rest = if let Some(after) = strip_ascii_prefix(s, "makani") {
+        after
     } else if let Some(after) = s.strip_prefix("مكاني") {
         after
     } else {
@@ -245,13 +255,12 @@ fn strip_makani_prefix(s: &str) -> &str {
     };
 
     let rest = rest.trim_start();
-    let rest_lower = rest.to_lowercase();
-    let rest = if rest_lower.starts_with("number") {
-        &rest["number".len()..]
-    } else if rest_lower.starts_with("no.") {
-        &rest["no.".len()..]
-    } else if rest_lower.starts_with("no") {
-        &rest["no".len()..]
+    let rest = if let Some(after) = strip_ascii_prefix(rest, "number") {
+        after
+    } else if let Some(after) = strip_ascii_prefix(rest, "no.") {
+        after
+    } else if let Some(after) = strip_ascii_prefix(rest, "no") {
+        after
     } else if let Some(after) = rest.strip_prefix("رقم") {
         after
     } else {
@@ -406,7 +415,8 @@ pub fn from_mgrs(input: &str) -> Result<MgrsLocation, MakaniError> {
         .collect::<String>()
         .to_uppercase();
     let bytes = s.as_bytes();
-    if bytes.len() != 15 || !s.starts_with("40R") {
+    // ASCII only: the slices below cut by byte position.
+    if !s.is_ascii() || bytes.len() != 15 || !s.starts_with("40R") {
         return Err(MakaniError::InvalidMgrs);
     }
     let col_idx = COL_LETTERS

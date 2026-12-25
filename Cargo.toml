@@ -1,15 +1,19 @@
 [package]
 name = "makani"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 authors = ["Taza <info@taza.ae>"]
-description = "Offline Dubai Makani 10-digit building code <-> WGS 84 coordinate and MGRS 40R converter."
+description = "Dubai Makani numbers to WGS 84 coordinates and back, offline, with MGRS zone 40R strings."
 license = "MIT"
-homepage = "https://taza.ae/open-data/"
+homepage = "https://taza.ae/"
 repository = "https://github.com/taza-ae/makani-rs"
-documentation = "https://docs.rs/makani"
 readme = "README.md"
 keywords = ["dubai", "uae", "makani", "gis", "mgrs"]
 categories = ["science::geo", "encoding"]
 
+exclude = ["img/", ".github/", ".zenodo.json"]
+
 [dependencies]
+
+[dev-dependencies]
+serde_json = "1"
