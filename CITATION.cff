@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), makani-rs. If you use this software in research, please cite it as below."
+type: software
+title: "makani-rs: offline Makani number and coordinate conversion for Dubai, in Rust"
+abstract: >-
+  Rust crate that converts Dubai Makani numbers to WGS 84 coordinates and back without any network service and
+  without dependencies. A Makani number is the 5-digit easting and northing of an MGRS reference in grid zone 40R
+  with the 100 km square letters dropped; the crate picks the square that falls in Dubai and flags the Hatta numbers
+  that also fit the inland desert. It follows the makani library for JavaScript and Python step for step and runs
+  its test vectors.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.1"
+date-released: "2026-12-25"
+url: "https://github.com/taza-ae/makani-rs"
+repository-code: "https://github.com/taza-ae/makani-rs"
+license: MIT
+keywords:
+  - Makani
+  - Dubai
+  - UAE
+  - geocoding
+  - MGRS
+  - UTM
+  - Rust

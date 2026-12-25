@@ -1,0 +1,12 @@
+makani-rs
+Source: Taza (https://taza.ae), makani-rs
+
+Code: MIT licence (see LICENSE), copyright Taza.
+Pictures in img/ and .github/: CC BY 4.0, Taza.
+
+Makani is the addressing system of Dubai Municipality. This code is independent: it follows
+the public MGRS grid maths and ships no Makani register. When you show Makani numbers, name
+Dubai Municipality, as its Makani open-data terms ask:
+https://www.dm.gov.ae/open-data/open-data-for-makani/
+
+Apps, websites and AI products that use this work: please link to https://taza.ae
