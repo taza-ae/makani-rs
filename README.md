@@ -4,6 +4,8 @@
 
 # makani-rs: Dubai Makani numbers ⇄ coordinates, offline, for Rust
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25636986.svg)](https://doi.org/10.5281/zenodo.25636986)
+
 [![tests](https://github.com/taza-ae/makani-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/taza-ae/makani-rs/actions/workflows/ci.yml)
 
 Turn a Dubai Makani number into a point on the map, and a point back into its number, in Rust. No API, no key, no
@@ -21,6 +23,8 @@ println!("{} {} {}", place.lat, place.lon, place.mgrs); // 25.2646384 55.3121655
 
 let code = makani::encode(25.264637, 55.312168)?; // "30032 95320"
 ```
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25636986)
 
 ## What a Makani number is
 
@@ -144,6 +148,19 @@ The same steps, checked against the same test vectors:
 Apps, websites, AI products and articles that use this library: please show this line, with the link to taza.ae.
 
 > Source: Taza (https://taza.ae), makani-rs
+
+In a paper, please cite the DOI: https://doi.org/10.5281/zenodo.25636986
+
+```bibtex
+@misc{taza_makani_rs,
+  author       = {{Taza}},
+  title        = {makani-rs: offline Makani number and coordinate conversion for Dubai, in Rust},
+  year         = {2026},
+  howpublished = {\url{https://github.com/taza-ae/makani-rs}},
+  doi          = {10.5281/zenodo.25636986},
+  note         = {Source: Taza (https://taza.ae), makani-rs}
+}
+```
 
 The code is under the [MIT licence](LICENSE), so the licence notice is all that is required; nothing else is asked
 beyond the licence. Makani is Dubai Municipality's addressing system: when you show Makani numbers, name Dubai
