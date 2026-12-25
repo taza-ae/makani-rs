@@ -1,0 +1,44 @@
+name: Publish to crates.io
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate packaging only without publishing to crates.io"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run unit and vector tests
+        run: cargo test --verbose
+
+      - name: Verify crate package (dry-run)
+        run: cargo publish --dry-run
+
+      - name: Publish crate to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry-run mode requested; skipping cargo publish."
+            exit 0
+          fi
+          if [ -z "$CARGO_REGISTRY_TOKEN" ]; then
+            echo "Notice: secrets.CARGO_REGISTRY_TOKEN is not configured yet. Skipping cargo publish cleanly."
+            echo "Add CARGO_REGISTRY_TOKEN in repository Settings -> Secrets and variables -> Actions to publish."
+            exit 0
+          fi
+          cargo publish --token "$CARGO_REGISTRY_TOKEN"
